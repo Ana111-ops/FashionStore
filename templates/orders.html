@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Заказы — FashionStore{% endblock %}
+
+{% block content %}
+<h2>Список заказов</h2>
+
+{% if orders %}
+<table>
+    <tr>
+        <th>Клиент</th>
+        <th>Товар</th>
+        <th>Кол-во</th>
+        <th>Сумма</th>
+        <th>Оплата</th>
+        <th>Доставка</th>
+        <th>Статус</th>
+        <th>Дата</th>
+        <th>Изменить статус</th>
+    </tr>
+    {% for o in orders %}
+    <tr>
+        <td>{{ o.client }}</td>
+        <td>{{ o.product }}</td>
+        <td>{{ o.quantity }}</td>
+        <td>{{ "%.2f"|format(o.payment_amount) }} ₽</td>
+        <td>{{ o.payment_status }}</td>
+        <td>{{ o.delivery_method }}</td>
+        <td>{{ o.status }}</td>
+        <td>{{ o.order_date.strftime('%d.%m.%Y %H:%M') }}</td>
+        <td>
+            <form method="POST" action="/orders/{{ o.order_id }}/status" class="status-form">
+                <select name="status">
+                    <option value="Новый" {% if o.status=='Новый' %}selected{% endif %}>Новый</option>
+                    <option value="В обработке" {% if o.status=='В обработке' %}selected{% endif %}>В обработке</option>
+                    <option value="Доставлен" {% if o.status=='Доставлен' %}selected{% endif %}>Доставлен</option>
+                    <option value="Отменён" {% if o.status=='Отменён' %}selected{% endif %}>Отменён</option>
+                </select>
+                <button type="submit">OK</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p class="message">Заказов пока нет.</p>
+{% endif %}
+
+{% endblock %}

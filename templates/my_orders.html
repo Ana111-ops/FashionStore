@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Мои заказы — FashionStore{% endblock %}
+
+{% block content %}
+<h2>Мои заказы</h2>
+
+{% if orders %}
+<table>
+    <tr>
+        <th>Товар</th>
+        <th>Кол-во</th>
+        <th>Сумма</th>
+        <th>Оплата</th>
+        <th>Доставка</th>
+        <th>Статус</th>
+        <th>Дата</th>
+    </tr>
+    {% for o in orders %}
+    <tr>
+        <td>{{ o.product }}</td>
+        <td>{{ o.quantity }}</td>
+        <td>{{ "%.2f"|format(o.payment_amount) }} ₽</td>
+        <td>{{ o.payment_status }}</td>
+        <td>{{ o.delivery_method }}</td>
+        <td>{{ o.status }}</td>
+        <td>{{ o.order_date.strftime('%d.%m.%Y %H:%M') }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p class="message">У вас пока нет заказов.</p>
+{% endif %}
+
+{% endblock %}

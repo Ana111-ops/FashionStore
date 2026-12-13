@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог — FashionStore{% endblock %}
+
+{% block content %}
+<h2>Каталог товаров</h2>
+
+<!-- Форма поиска -->
+<form method="GET" action="/" class="search-form">
+    <input type="text" name="search" placeholder="Поиск по названию или категории..." value="{{ search }}">
+    <button type="submit">Найти</button>
+    {% if search %}
+    <a href="/" class="btn-reset">Сбросить</a>
+    {% endif %}
+</form>
+
+{% if products %}
+<table>
+    <tr>
+        <th>Название</th>
+        <th>Категория</th>
+        <th>Цена</th>
+        <th>Размер</th>
+        <th>Цвет</th>
+        <th>В наличии</th>
+        <th></th>
+    </tr>
+    {% for p in products %}
+    <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.category }}</td>
+        <td>{{ "%.2f"|format(p.price) }} ₽</td>
+        <td>{{ p.size }}</td>
+        <td>{{ p.color }}</td>
+        <td>{{ p.quantity }} шт.</td>
+        <td>
+            {% if p.quantity > 0 %}
+            <a href="/order/{{ p.product_id }}" class="btn-buy">Заказать</a>
+            {% else %}
+            <span class="out-of-stock">Нет в наличии</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p class="message">Товары не найдены.</p>
+{% endif %}
+
+{% endblock %}

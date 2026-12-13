@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Оформление заказа — FashionStore{% endblock %}
+
+{% block content %}
+<h2>Оформление заказа</h2>
+
+<div class="product-card">
+    <h3>{{ product.name }}</h3>
+    <p><strong>Категория:</strong> {{ product.category }}</p>
+    <p><strong>Цена:</strong> {{ "%.2f"|format(product.price) }} ₽</p>
+    <p><strong>Размер:</strong> {{ product.size }}</p>
+    <p><strong>Цвет:</strong> {{ product.color }}</p>
+    <p><strong>В наличии:</strong> {{ product.quantity }} шт.</p>
+</div>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<input type="hidden" id="product-price" value="{{ product.price }}">
+
+<form method="POST" class="order-form">
+    <label for="quantity">Количество:</label>
+    <input type="number" name="quantity" id="quantity" value="1" min="1" max="{{ product.quantity }}" required>
+
+    <label for="delivery_method">Способ доставки:</label>
+    <select name="delivery_method" id="delivery_method" onchange="updateTotal()">
+        <option value="самовывоз">Самовывоз (бесплатно)</option>
+        <option value="курьер">Курьер (+300 ₽)</option>
+    </select>
+
+    <label for="payment_status">Способ оплаты:</label>
+    <select name="payment_status" id="payment_status">
+        <option value="при получении">При получении</option>
+        <option value="оплачен">Оплачен онлайн</option>
+    </select>
+
+    <p class="total-info">
+        Итого: <strong id="total-amount">{{ "%.2f"|format(product.price) }}</strong> ₽
+    </p>
+
+    <button type="submit">Подтвердить заказ</button>
+    <a href="/" class="btn-cancel">Отмена</a>
+</form>
+
+<script>
+    const productPrice = parseFloat(document.getElementById("product-price").value);
+    const deliveryCosts = { "курьер": 300, "самовывоз": 0 };
+
+    function updateTotal() {
+        const qty = parseInt(document.getElementById("quantity").value) || 1;
+        const delivery = document.getElementById("delivery_method").value;
+        const total = productPrice * qty + (deliveryCosts[delivery] || 0);
+        document.getElementById("total-amount").textContent = total.toFixed(2);
+    }
+
+    document.getElementById("quantity").addEventListener("input", updateTotal);
+</script>
+
+{% endblock %}

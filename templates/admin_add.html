@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Добавить товар — FashionStore{% endblock %}
+
+{% block content %}
+<h2>Добавить товар (администратор)</h2>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="POST" class="order-form">
+    <label for="name">Название:</label>
+    <input type="text" name="name" id="name" required>
+
+    <label for="category">Категория:</label>
+    <input type="text" name="category" id="category" placeholder="Платья, Брюки, Обувь..." required>
+
+    <label for="price">Цена (₽):</label>
+    <input type="number" name="price" id="price" step="0.01" min="0.01" required>
+
+    <label for="size">Размер:</label>
+    <input type="text" name="size" id="size" placeholder="S, M, L, 42..." required>
+
+    <label for="color">Цвет:</label>
+    <input type="text" name="color" id="color" required>
+
+    <label for="quantity">Количество на складе:</label>
+    <input type="number" name="quantity" id="quantity" min="0" value="0" required>
+
+    <button type="submit">Добавить товар</button>
+    <a href="/" class="btn-cancel">Отмена</a>
+</form>
+
+{% endblock %}
